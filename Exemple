@@ -1,0 +1,27 @@
+var
+	scanmegStart : array[0..299] of int;
+	scanmegEnd : array [0..299] of int;
+	i : int;
+	j : int;
+	number_entered_in_hmi_at_Start : array[0..11] of int;
+	number_entered_in_hmi_at_End  : array[0..11] of int;
+
+end_var
+
+	//deactivate the chain race positions that was entered in the hmi chainrace exclusion zone//
+
+for i := 0 to 299 do
+	
+	for j := 0 to 11 do
+		if i = number_entered_in_hmi_at_Start[j] then
+		scanmegStart[i] := 0;
+	     end_if
+        end_for 
+
+	for j := 0 to 11 do
+		if i = number_entered_in_hmi_at_End[j] then
+		scanmegEnd[i] := 0;
+	     end_if
+        end_for 
+
+end_for
